@@ -6,7 +6,7 @@ A DTEK-V board communicates with a Python client over a bit-banged software UART
 
 ```
 ┌──────────────┐   bit-banged    ┌──────────┐   WiFi/TCP    ┌──────────────┐
-│   DTEK-V     │───── UART ────▶│ ESP8266  │◀───────────▶│ Python       │
+│   DTEK-V     │───── UART ─────▶│ ESP8266  │◀─────────────▶│ Python       │
 │   (RV32IM)   │   9600 baud     │ (bridge) │   telnet:23   │ Client       │
 │              │                 │          │               │              │
 │ ChaCha20     │                 │          │               │ Same C code  │

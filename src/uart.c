@@ -2,6 +2,7 @@
 #include "uart.h"
 #include "devices.h"
 #include "dtekv-lib.h"
+#include "utils.h"
 
 /* 30 MHz clock */
 #define CPU_FREQ_HZ 30000000
@@ -286,24 +287,27 @@ void uart_rx_debug_stats(void) {
     print("\n");
 }
 
-/* ===== Accurate TX (busy-wait) ===== */
+/* ===== Accurate TX (cycle counter) ===== */
 
-/* Busy-wait delay in CPU cycles without using the hardware timer */
-static void busywait_cycles(unsigned int cycles) {
-    for (volatile unsigned int i = 0; i < cycles; i++) ;
+/* signed difference survives counter wrap */
+static void wait_until(unsigned int deadline) {
+    while ((int)(get_cycles() - deadline) < 0) ;
 }
 
-/* Send one character using busy-wait delays to avoid conflicting with the RX timer */
+/* mcycle leaves the hardware timer free for RX */
 void uart_tx_char(uart_config_t *config, char c) {
-    unsigned int bit_delay_cycles = CPU_FREQ_HZ / config->baud;
+    unsigned int bit_cycles = CPU_FREQ_HZ / config->baud;
+    /* deadlines count from the start edge so RX interrupts cannot add drift */
+    unsigned int deadline = get_cycles();
+
     gpio_write(config->tx_pin, 0); /* start */
-    busywait_cycles(bit_delay_cycles);
+    wait_until(deadline += bit_cycles);
     for (int i = 0; i < 8; i++) {
         gpio_write(config->tx_pin, (c >> i) & 0x1);
-        busywait_cycles(bit_delay_cycles);
+        wait_until(deadline += bit_cycles);
     }
     gpio_write(config->tx_pin, 1); /* stop */
-    busywait_cycles(bit_delay_cycles);
+    wait_until(deadline += bit_cycles);
 }
 
 /* Send bytes (precise timing) */

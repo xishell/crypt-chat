@@ -2,7 +2,7 @@
 
 Encrypted chat over WiFi, running on a bare-metal RISC-V microcontroller with no OS and no standard library.
 
-A DTEK-V board communicates with a Python client over a bit-banged software UART through an ESP8266 WiFi bridge. All messages are authenticated and encrypted using ChaCha20-Poly1305 AEAD, implemented from scratch in C.
+A DTEK-V board communicates with a Python client over a bit-banged software UART through an ESP8266 WiFi bridge. Messages are authenticated and encrypted with ChaCha20 and Poly1305, implemented from scratch in C.
 
 ```
 ┌──────────────┐   bit-banged    ┌──────────┐   WiFi/TCP    ┌──────────────┐

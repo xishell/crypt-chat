@@ -29,7 +29,7 @@ MESSAGE = [NONCE (12 bytes)] [CIPHERTEXT (n bytes)] [TAG (16 bytes)]
 ```
 
 - Nonce is generated per message (counter-based on board, random on client)
-- Tag authenticates the ciphertext; messages with invalid tags are dropped
+- Tag covers the padded ciphertext and its length (RFC 8439 section 2.8, no AAD); messages with invalid tags are dropped
 
 ## RX Flow
 

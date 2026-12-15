@@ -5,6 +5,9 @@
  * Payload format: [nonce(12)] [ciphertext(n)] [tag(16)]
  */
 
+/* matches the largest wire frame, longer input is rejected */
+#define AEAD_MAX_TEXT 256
+
 int aead_encrypt_pack(const unsigned char *key,
                       const unsigned char *pt, int pt_len,
                       unsigned char *out, int max_out);

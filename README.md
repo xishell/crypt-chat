@@ -1,6 +1,6 @@
 # Crypt-Chat
 
-End-to-end encrypted chat over WiFi, running on a bare-metal RISC-V microcontroller with no OS and no standard library.
+Encrypted chat over WiFi, running on a bare-metal RISC-V microcontroller with no OS and no standard library.
 
 A DTEK-V board communicates with a Python client over a bit-banged software UART through an ESP8266 WiFi bridge. All messages are authenticated and encrypted using ChaCha20-Poly1305 AEAD, implemented from scratch in C.
 
